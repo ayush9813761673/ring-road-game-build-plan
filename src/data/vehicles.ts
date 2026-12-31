@@ -82,7 +82,7 @@ export const VEHICLES = {
     gearbox: { ratios: [3.4, 2.15, 1.55, 1.2, 0.98], reverse: 3.2, final: 4.3, shiftSeconds: 0.16 },
     rearDrive: 1,
     brakes: { force: 13500, frontShare: 0.62 },
-    tyres: { gripFront: 1.12, gripRear: 1.08, peakSlip: 8, slideGrip: 0.82, rollInfluence: 0.55 },
+    tyres: { gripFront: 1.27, gripRear: 1.2, peakSlip: 8, slideGrip: 0.82, rollInfluence: 0.55 },
     steering: {
       slowAngle: 35, fastAngle: 9, fastSpeed: 32, turnRate: 3.4, returnRate: 5, counterSteer: 0.6,
     },

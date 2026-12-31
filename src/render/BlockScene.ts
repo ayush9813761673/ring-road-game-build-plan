@@ -290,7 +290,7 @@ export class BlockScene {
       x: u.x + Math.cos(u.turn) * (0.6 + random() * 1.4) + (random() - 0.5) * 0.3,
       z: u.z - Math.sin(u.turn) * (0.6 + random() * 1.4) + (random() - 0.5) * 0.3, turn: random() * 6,
     })));
-    this.addModel(models.trashbag, at(bags, KERB_HEIGHT), [0.6, 0.5, 0.6]);
+    this.addModel(models.trashbag, at(bags, KERB_HEIGHT), [0.6, 0.5, 0.6], false);
 
     const walls = layout.walls.map((w): Part => ({
       matrix: new THREE.Matrix4().compose(
@@ -366,7 +366,7 @@ export class BlockScene {
   }
 
   /** Places a scanned model, scaled to the size its physics box has. The longest side runs along z or x to match. */
-  private addModel({ geometry, material }: Model, parts: Part[], size: [number, number, number]): void {
+  private addModel({ geometry, material }: Model, parts: Part[], size: [number, number, number], shadows = true): void {
     const fitted = geometry.clone();
     fitted.computeBoundingBox();
     const box = fitted.boundingBox!;
@@ -380,7 +380,7 @@ export class BlockScene {
     fitted.translate(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2);
     fitted.scale(size[0] / extent.x, size[1] / extent.y, size[2] / extent.z);
     material.roughness *= 0.7; // it's raining
-    this.addInstances(fitted, material, parts, true);
+    this.addInstances(fitted, material, parts, shadows);
   }
 
   private addInstances(geometry: THREE.BufferGeometry, material: THREE.Material, parts: Part[], shadows: boolean): THREE.InstancedMesh {

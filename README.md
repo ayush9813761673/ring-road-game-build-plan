@@ -1,7 +1,7 @@
 # Ring Road (working title)
 
 Third-person open-world action-driving game for desktop and phone browsers.
-Current state: **Milestone 0**, a night street for testing the renderer and measuring frame rate.
+Current state: **Milestone 1**, one city block and one car, at night in the rain.
 
 ## Run it
 
@@ -14,16 +14,23 @@ npm run dev
 
 Open the address it prints. `npm test` runs the simulation tests and `npm run build` makes the production build.
 
-| Key | Action |
-|---|---|
-| Drag | Look around |
-| Space | Throw the crates |
-| F3 (Fn+F3 on most Macs) | FPS, draw calls, triangles |
-| H | Hide the panel |
+| Action | Keyboard | Gamepad | Phone |
+|---|---|---|---|
+| Accelerate, brake and reverse | W, S or arrows | Triggers | Gas, Brake |
+| Steer | A, D or arrows | Left stick | Drag on the left side |
+| Handbrake (slide) | Space | A or right bumper | Slide |
+| Look around, look back | Drag, C | Right stick, press it | Drag the view |
+| Back on the road | R | Y | Reset |
+| Horn | H | Press left stick | Horn |
+| Tune the car | T | | Menu, Tune the car |
+| Menu, pause | Esc | Start | Menu |
+| FPS, draw calls, triangles | F3 (Fn+F3 on most Macs) | | Menu, Show stats |
 
-On a phone, use the **Stats**, **Menu** and **Throw crates** buttons, and turn it sideways for the full view.
+On a phone, turn it sideways for the full view. **Copy tuning** in the tuning panel copies the numbers, ready to
+save in `src/data/vehicles.ts`.
 
-Address options: `?q=mobile`, `?q=low`, `?q=medium` or `?q=high` sets the preset, `?webgl` forces the WebGL2 fallback, `?stats` opens the F3 panel.
+Address options: `?q=mobile`, `?q=low`, `?q=medium` or `?q=high` sets the preset, `?webgl` forces the WebGL2 fallback, `?stats` opens the F3 panel,
+`?auto` lets the car drive itself.
 
 ## Live site
 

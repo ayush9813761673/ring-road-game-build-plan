@@ -95,12 +95,13 @@ button:disabled { opacity: 0.45; cursor: default; }
 }
 
 /* Touch devices */
-body:not(.touch) .for-touch, .touch .for-keys, .benchmarking .for-touch { display: none; }
+body:not(.touch) .for-touch, .touch .for-keys, .benchmarking .for-touch { display: none !important; }
 .touch { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .touch button { min-height: 44px; touch-action: manipulation; }
 .touch #stats { font-size: 11px; }
 .touch :is(#menu, #tuning) { touch-action: pan-y; }
-.touch #tuning { max-height: calc(100dvh - 24px); width: 240px; }
+/* Stops above the pedals, so the car can be driven while tuning. */
+.touch #tuning { max-height: calc(100dvh - var(--top) - var(--bottom) - 126px); width: 240px; background: rgb(12 17 23 / 0.94); }
 .touch #results { width: calc(100vw - var(--left) - var(--right)); touch-action: pan-x pan-y; }
 .touch #results pre { font-size: 11px; touch-action: pan-x pan-y; -webkit-user-select: text; }
 .touch #hud { right: auto; left: 50%; bottom: var(--bottom); width: 128px; transform: translateX(-50%); }

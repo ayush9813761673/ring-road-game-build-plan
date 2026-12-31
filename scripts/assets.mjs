@@ -29,10 +29,10 @@ const JOBS = [
 
 /** Poly Haven models, reduced to `simplify` (a share of the original triangles) and compressed with Meshopt and WebP. */
 const MODELS = [
-  { name: 'covered_car', simplify: 0.4, texture: 512 },
-  { name: 'concrete_road_barrier', simplify: 0.02, texture: 512 },
+  { name: 'covered_car', simplify: 0.2, texture: 512 },
+  { name: 'concrete_road_barrier', simplify: 0.005, texture: 512 },
   { name: 'utility_box_01', simplify: 0.4, texture: 512 },
-  { name: 'trashbag', simplify: 0.3, texture: 256 },
+  { name: 'trashbag', simplify: 0.1, texture: 256 },
 ];
 
 await mkdir(OUT, { recursive: true });
@@ -66,7 +66,7 @@ for (const { name, simplify, texture } of MODELS) {
   const out = fileURLToPath(new URL(`${name}.glb`, OUT));
   execFileSync(cli, [
     'optimize', join(folder, 'model.gltf'), out, '--compress', 'meshopt', '--texture-compress', 'webp',
-    '--texture-size', String(texture), '--simplify-ratio', String(simplify), '--simplify-error', '0.01',
+    '--texture-size', String(texture), '--simplify-ratio', String(simplify), '--simplify-error', '0.03',
   ], { stdio: 'ignore' });
   await rm(folder, { recursive: true });
   console.log(`${name}.glb: ${((await stat(out)).size / 1024).toFixed(0)} kB`);

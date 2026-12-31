@@ -78,7 +78,7 @@ export class CarModel {
     const { frontZ, rearZ, radius } = this.spec.wheels;
     const top = curve([[-1.98, 0.7], [-1.6, 0.775], [-0.8, 0.875], [0.2, 0.89], [1.3, 0.925], [1.98, 0.93]]);
     const width = curve([[-1.98, 0.735], [-1.3, 0.795], [0, 0.785], [1.25, 0.81], [1.98, 0.765]]);
-    const under = curve([[-1.98, 0.27], [-1.7, 0.2], [0, 0.2], [1.7, 0.22], [1.98, 0.33]]);
+    const under = curve([[-1.98, 0.27], [-1.7, 0.2], [0, 0.2], [1.7, 0.22], [1.98, 0.42]]);
 
     const lower = (z: number): Section => {
       // Round the plan shape and the edges toward both ends.
@@ -216,7 +216,7 @@ export class CarModel {
     add([
       box(1.12, 0.52, 3.5, 0, 0.46, 0), // floor and inner wings, seen through the arches
       box(1.34, 0.07, 1.62, 0, 0.22, 0),
-      box(1.5, 0.13, 0.14, 0, 0.37, FRONT + 0.03, 0.05), box(1.54, 0.14, 0.14, 0, 0.42, BACK - 0.03, 0.05), // bumpers
+      box(1.5, 0.13, 0.14, 0, 0.37, FRONT + 0.03, 0.05), box(1.54, 0.12, 0.13, 0, 0.475, BACK - 0.03, 0.05), // bumpers
       box(1.36, 0.03, 0.2, 0, 0.205, FRONT + 0.06), // front lip
       box(0.62, 0.15, 0.05, 0, 0.6, FRONT + 0.005), // grille
       ...[0.555, 0.6, 0.645].map((y) => box(0.6, 0.008, 0.03, 0, y, FRONT - 0.018, 0.003)),
@@ -226,7 +226,6 @@ export class CarModel {
         disc(0.088, 0.06, s * 0.43, 0.6, FRONT + 0.01), disc(0.088, 0.06, s * 0.605, 0.605, FRONT + 0.025),
         box(0.05, 0.035, 0.06, s * 0.74, 0.92, -0.52), box(0.15, 0.1, 0.07, s * 0.83, 0.95, -0.5, 0.03), // mirrors
         box(0.012, 0.024, 0.13, s * 0.787, 0.77, 0.33), // handles
-        box(0.012, 0.3, 0.2, s * 0.7, 0.25, 1.69), // mud flaps
         box(0.5, 0.01, 0.014, s * 0.3, 0.915, -0.77, 0.004).rotateY(0), // wipers
       ]),
       box(1.2, 0.2, 0.3, 0, 0.88, -0.48), // dashboard
@@ -265,7 +264,7 @@ export class CarModel {
     material.colorNode = color(0x000000);
     const edge = abs(uv().sub(0.5)).mul(2);
     material.opacityNode = smoothstep(1, 0.55, edge.x).mul(smoothstep(1, 0.78, edge.y)).mul(this.grounded).mul(0.82);
-    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 4.7).rotateX(-Math.PI / 2), material);
+    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 4.3).rotateX(-Math.PI / 2), material);
     shadow.position.y = 0.025;
     shadow.userData.noShadow = true;
     this.root.add(shadow);
@@ -304,7 +303,7 @@ export class CarModel {
     ].map(([x, y]) => new THREE.Vector2(x, y)), 36).rotateZ(-Math.PI / 2);
     const across = (radius: number, depth: number, x: number, sides = 28) =>
       new THREE.CylinderGeometry(radius, radius, depth, sides).rotateZ(Math.PI / 2).translate(x, 0, 0);
-    const rubber = new THREE.MeshStandardNodeMaterial({ color: 0x0b0b0c, roughness: 0.75, side: THREE.DoubleSide });
+    const rubber = new THREE.MeshStandardNodeMaterial({ color: 0x2a2a2c, roughness: 0.6, side: THREE.DoubleSide });
     const rimMaterial = new THREE.MeshStandardNodeMaterial({ color: 0xd9d4c8, roughness: 0.32, metalness: 0.35 });
     const dark = new THREE.MeshStandardNodeMaterial({ color: 0x17181a, roughness: 0.5, metalness: 0.6 });
 
@@ -341,7 +340,7 @@ export class CarModel {
       this.headlights.push(light);
       this.root.add(light, light.target);
     }
-    this.tailLight.position.set(0, 0.5, BACK + 0.7);
+    this.tailLight.position.set(0, 0.32, BACK + 0.75);
     this.root.add(this.tailLight);
 
     // Light caught by the rain in front of the lamps.

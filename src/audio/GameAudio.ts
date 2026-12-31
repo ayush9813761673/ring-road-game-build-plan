@@ -77,7 +77,7 @@ export class GameAudio {
       ease(layer.source.playbackRate, rpm / layer.rpm, 0.02);
     });
     const revs = Math.min(rpm / 7200, 1);
-    ease(this.engineGain.gain, paused ? 0 : 0.16 + revs * 0.13 + load * 0.2);
+    ease(this.engineGain.gain, paused ? 0 : 0.12 + revs * 0.1 + load * 0.15);
     ease(this.engineTone.frequency, 420 + revs * 1700 + load * (900 + revs * 3600), 0.05);
 
     if (state.gear !== this.lastGear) {
@@ -211,8 +211,8 @@ export class GameAudio {
       source.start(0, Math.random() * 2);
       return { gain, filter };
     };
-    loop('highpass', 2600, 0.5, 0.035, this.master); // rain in the air
-    loop('bandpass', 520, 0.6, 0.05, this.master); // rain on roofs
+    loop('highpass', 2600, 0.5, 0.085, this.master); // rain in the air
+    loop('bandpass', 520, 0.6, 0.13, this.master); // rain on roofs
     this.hiss = loop('highpass', 1700, 0.4, 0, this.world).gain;
     ({ gain: this.wind, filter: this.windTone } = loop('lowpass', 300, 0.7, 0, this.master));
 
