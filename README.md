@@ -27,7 +27,8 @@ Address options: `?q=low`, `?q=medium` or `?q=high` sets the preset, `?webgl` fo
 
 https://ring-road-830i.onrender.com
 
-Every push to `main` redeploys it. All settings are in `render.yaml`, managed by the `ring-road` Blueprint in the
-[Render dashboard](https://dashboard.render.com).
+All settings are in `render.yaml`, managed by the `ring-road` Blueprint in the
+[Render dashboard](https://dashboard.render.com). Pushes to `main` deploy by themselves only when Render's GitHub
+connection has access to this repository. Otherwise, open the `ring-road-830i` site there and click **Manual Deploy**.
 
 To set up another copy: click **New**, then **Blueprint**, pick this repository, and deploy it.

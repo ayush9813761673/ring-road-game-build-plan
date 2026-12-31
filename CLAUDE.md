@@ -36,8 +36,10 @@ Stop after each milestone and wait for the owner's feedback.
 - **rapier3d-compat**: WASM inlined as base64. Slightly larger, but works unchanged in Vite and Node.
 
 ## Deployment
-- Live: https://ring-road-830i.onrender.com (Render static site, Blueprint `ring-road`). Pushing to `main` deploys,
-  so build and test first.
+- Live: https://ring-road-830i.onrender.com (Render static site, Blueprint `ring-road`). Build and test before
+  pushing to `main`.
+- Pushes did not auto-deploy at first, because Render's GitHub connection had no access to the repository. After a push,
+  check that a new deploy started; if not, trigger one (service `srv-dcr77puc6qcc738ndiug`).
 
 ## Testing in the cloud container
 - There is no GPU. WebGL2 works through SwiftShader (`?webgl`), at about 1 fps.
