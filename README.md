@@ -28,7 +28,7 @@ Address options: `?q=low`, `?q=medium` or `?q=high` sets the preset, `?webgl` fo
 `render.yaml` holds all the settings.
 
 1. Go to https://dashboard.render.com and click **New**, then **Blueprint**.
-2. Pick the `ring-road` repository. If it isn't listed, follow the GitHub link on that page to give Render access to it.
+2. Pick the `ring-road-game-build-plan` repository. If it isn't listed, follow the GitHub link on that page to give Render access to it.
 3. Leave the branch as `main`, enter any Blueprint name, and click **Deploy Blueprint**.
 4. When the `ring-road` static site shows **Live**, open its `onrender.com` address.
 
