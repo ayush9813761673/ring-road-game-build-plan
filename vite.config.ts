@@ -6,6 +6,6 @@ export default defineConfig({
     // Kept apart from public/assets so render.yaml can cache hashed files forever.
     assetsDir: 'build',
     // three.webgpu and Rapier (WASM inlined as base64) are each over the default 500 kB warning.
-    chunkSizeWarningLimit: 4000,
+    chunkSizeWarningLimit: 6000,
   },
 });
