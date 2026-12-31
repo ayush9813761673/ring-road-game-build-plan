@@ -38,8 +38,9 @@ Stop after each milestone and wait for the owner's feedback.
 ## Deployment
 - Live: https://ring-road-830i.onrender.com (Render static site, Blueprint `ring-road`). Build and test before
   pushing to `main`.
-- Pushes did not auto-deploy at first, because Render's GitHub connection had no access to the repository. After a push,
-  check that a new deploy started; if not, trigger one (service `srv-dcr77puc6qcc738ndiug`).
+- Pushes don't auto-deploy: Render's GitHub connection has no access to this repository. The owner asked Claude to
+  trigger deploys instead. After pushing a game change, trigger one for service `srv-dcr77puc6qcc738ndiug`, wait until
+  it is live, then check the site in a browser. Documentation-only pushes don't need a deploy.
 
 ## Testing in the cloud container
 - There is no GPU. WebGL2 works through SwiftShader (`?webgl`), at about 1 fps.
