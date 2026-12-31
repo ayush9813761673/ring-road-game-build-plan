@@ -35,8 +35,10 @@ Stop after each milestone and wait for the owner's feedback.
 - **Resolution** is capped by megapixels per preset, so Retina screens don't render at 4K+.
 - **rapier3d-compat**: WASM inlined as base64. Slightly larger, but works unchanged in Vite and Node.
 
-- **Mobile**: desktop first. The owner will decide on a phone version after Milestone 1, so ask then. Until that point,
-  build no touch controls or mobile preset, but keep all player input going through `Command`s so they can be added.
+- **Mobile**: supported alongside desktop. The owner first chose desktop only, then asked for mobile straight away.
+  Touch devices (`src/ui/device.ts`) start on the `mobile` preset and get touch buttons. Every new control needs a touch
+  version, sent as the same `Command`s. Check new UI on a phone in portrait and landscape. Design for landscape first.
+  Desktop keeps the full look; phones get fewer lights and no screen-space reflections.
 
 ## Deployment
 - Live: https://ring-road-830i.onrender.com (Render static site, Blueprint `ring-road`). Build and test before

@@ -2,7 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070a" />
     <title>Ring Road</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23131a22'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23ffa630' stroke-width='4'/></svg>" />
     <link rel="stylesheet" href="/src/ui/style.css" />
@@ -13,8 +14,14 @@
       <h1>Ring Road <span>Milestone 0</span></h1>
       <div class="row" id="quality" role="group" aria-label="Quality"></div>
       <button id="benchmark">Run benchmark</button>
-      <p>Drag to look, Space to throw the crates, F3 for stats, H to hide this.</p>
+      <p class="for-keys">Drag to look, Space to throw the crates, F3 for stats, H to hide this.</p>
+      <p class="for-touch">Drag to look around. <span class="portrait">Turn your phone sideways for the full view.</span></p>
     </section>
+    <nav id="touch-top" class="for-touch" aria-label="Menu">
+      <button id="touch-stats">Stats</button>
+      <button id="touch-menu" aria-expanded="true" aria-controls="panel">Menu</button>
+    </nav>
+    <button id="touch-throw" class="for-touch">Throw crates</button>
     <section id="results" hidden aria-label="Benchmark">
       <h2 id="results-title">Benchmark</h2>
       <pre id="results-text"></pre>

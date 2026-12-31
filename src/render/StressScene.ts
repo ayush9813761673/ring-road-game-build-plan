@@ -53,8 +53,9 @@ export class StressScene {
   applyQuality(preset: QualityPreset): void {
     // Hidden lights are skipped entirely. Spread them so every preset lights the whole street.
     const stride = MAX_LIGHTS / preset.lights;
+    // They alternate between the two sides, so step in pairs to light both.
     this.lights.forEach((light, i) => {
-      light.visible = i % stride < 1;
+      light.visible = Math.floor(i / 2) % stride < 1;
     });
     this.rain.count = preset.rainDrops;
     const shadow = this.moon.shadow;

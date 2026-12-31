@@ -12,12 +12,25 @@ export class StreetCamera {
   private pitch = 0;
 
   constructor(canvas: HTMLCanvasElement) {
-    canvas.addEventListener('pointerdown', (e) => canvas.setPointerCapture(e.pointerId));
-    canvas.addEventListener('pointermove', (e) => {
-      if (!canvas.hasPointerCapture(e.pointerId)) return;
-      this.yaw += e.movementX * 0.003;
-      this.pitch = THREE.MathUtils.clamp(this.pitch + e.movementY * 0.003, -0.6, 0.9);
+    // Follows one pointer by position. movementX is unreliable for touch in some browsers.
+    let drag: { id: number; x: number; y: number } | null = null;
+    canvas.addEventListener('pointerdown', (e) => {
+      if (drag) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      canvas.setPointerCapture(e.pointerId);
     });
+    canvas.addEventListener('pointermove', (e) => {
+      if (drag?.id !== e.pointerId) return;
+      this.yaw += (e.clientX - drag.x) * 0.003;
+      this.pitch = THREE.MathUtils.clamp(this.pitch + (e.clientY - drag.y) * 0.003, -0.6, 0.9);
+      drag.x = e.clientX;
+      drag.y = e.clientY;
+    });
+    const release = (e: PointerEvent) => {
+      if (drag?.id === e.pointerId) drag = null;
+    };
+    canvas.addEventListener('pointerup', release);
+    canvas.addEventListener('pointercancel', release);
     this.camera.rotation.order = 'YXZ';
   }
 

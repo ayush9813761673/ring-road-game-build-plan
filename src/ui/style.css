@@ -7,6 +7,11 @@
   --sodium: #ffa630;
   font: 14px/1.45 system-ui, sans-serif;
   color: var(--ink);
+  /* Keeps controls clear of notches and rounded corners. */
+  --top: max(12px, env(safe-area-inset-top));
+  --right: max(12px, env(safe-area-inset-right));
+  --bottom: max(12px, env(safe-area-inset-bottom));
+  --left: max(12px, env(safe-area-inset-left));
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -15,15 +20,15 @@ body { margin: 0; overflow: hidden; background: #05070a; }
 #view:active { cursor: grabbing; }
 pre { margin: 0; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
 #stats {
-  position: fixed; top: 12px; left: 12px; padding: 8px 12px;
+  position: fixed; top: var(--top); left: var(--left); padding: 8px 12px;
   background: var(--glass); border-radius: 4px; pointer-events: none;
 }
-#panel { position: fixed; left: 12px; bottom: 12px; width: 268px; padding: 14px; background: var(--glass); border-radius: 6px; }
+#panel { position: fixed; left: var(--left); bottom: var(--bottom); width: 268px; padding: 14px; background: var(--glass); border-radius: 6px; }
 h1, h2 { margin: 0 0 10px; font-size: 16px; font-weight: 650; }
 h1 span { color: var(--dim); font-weight: 400; }
 #panel p { margin: 10px 0 0; color: var(--dim); font-size: 12px; }
 .row { display: flex; gap: 6px; margin-bottom: 8px; }
-.row button { flex: 1; }
+.row button { flex: 1; padding-inline: 4px; }
 button {
   width: 100%; padding: 7px 10px; font: inherit; color: var(--ink);
   background: transparent; border: 1px solid var(--line); border-radius: 4px; cursor: pointer;
@@ -32,14 +37,30 @@ button:hover { border-color: var(--dim); }
 button:focus-visible { outline: 2px solid var(--sodium); outline-offset: 2px; }
 button[aria-pressed='true'] { background: var(--sodium); border-color: var(--sodium); color: #1c1204; }
 button:disabled { opacity: 0.45; cursor: default; }
+.benchmarking #results { top: 90px; }
 #results {
   position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
   max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); overflow: auto;
   padding: 18px; background: rgb(12 17 23 / 0.95); border-radius: 6px;
 }
-#results pre { margin-bottom: 14px; user-select: text; }
+#results pre { overflow-x: auto; margin-bottom: 14px; user-select: text; }
 #results .row { margin: 0; }
 #cover {
   position: fixed; inset: 0; display: grid; place-items: center; padding: 24px;
   background: #05070a; color: var(--dim); text-align: center; white-space: pre-line;
 }
+
+/* Touch devices */
+body:not(.touch) .for-touch, .touch .for-keys, .benchmarking .for-touch { display: none; }
+.touch { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.touch button { min-height: 44px; touch-action: manipulation; }
+.touch #stats { font-size: 11px; }
+.touch #results { width: calc(100vw - var(--left) - var(--right)); touch-action: pan-x pan-y; }
+.touch #results pre { font-size: 11px; touch-action: pan-x pan-y; -webkit-user-select: text; }
+#touch-top { position: fixed; top: var(--top); right: var(--right); display: flex; gap: 8px; }
+#touch-top button, #touch-throw { width: auto; padding: 0 16px; background: var(--glass); }
+#touch-throw { position: fixed; right: var(--right); bottom: var(--bottom); min-height: 56px; }
+#touch-top button:active, #touch-throw:active { background: var(--sodium); color: #1c1204; }
+@media (orientation: landscape) { .portrait { display: none; } }
+/* Too narrow to sit side by side, so the panel goes above the button. */
+@media (orientation: portrait) { .touch #panel { bottom: calc(var(--bottom) + 68px); } }

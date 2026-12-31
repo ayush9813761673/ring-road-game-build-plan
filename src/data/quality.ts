@@ -1,4 +1,4 @@
-export type QualityName = 'low' | 'medium' | 'high';
+export type QualityName = 'mobile' | 'low' | 'medium' | 'high';
 
 export interface QualityPreset {
   label: string;
@@ -17,6 +17,17 @@ export interface QualityPreset {
 }
 
 export const QUALITY: Record<QualityName, QualityPreset> = {
+  mobile: {
+    label: 'Phone',
+    megapixels: 0.6,
+    lights: 32,
+    reflections: false,
+    reflectionScale: 0.5,
+    ambientOcclusion: false,
+    antialiasing: 'fxaa',
+    shadowMapSize: 1024,
+    rainDrops: 1500,
+  },
   low: {
     label: 'Low',
     megapixels: 1.0,

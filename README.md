@@ -1,6 +1,6 @@
 # Ring Road (working title)
 
-Third-person open-world action-driving game for desktop browsers.
+Third-person open-world action-driving game for desktop and phone browsers.
 Current state: **Milestone 0**, a night street for testing the renderer and measuring frame rate.
 
 ## Run it
@@ -21,7 +21,9 @@ Open the address it prints. `npm test` runs the simulation tests and `npm run bu
 | F3 (Fn+F3 on most Macs) | FPS, draw calls, triangles |
 | H | Hide the panel |
 
-Address options: `?q=low`, `?q=medium` or `?q=high` sets the preset, `?webgl` forces the WebGL2 fallback, `?stats` opens the F3 panel.
+On a phone, use the **Stats**, **Menu** and **Throw crates** buttons, and turn it sideways for the full view.
+
+Address options: `?q=mobile`, `?q=low`, `?q=medium` or `?q=high` sets the preset, `?webgl` forces the WebGL2 fallback, `?stats` opens the F3 panel.
 
 ## Live site
 

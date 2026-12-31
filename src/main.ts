@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu';
 import {
-  BENCHMARK_GIVE_UP_SECONDS, BENCHMARK_MEASURE_SECONDS, BENCHMARK_STEPS, BENCHMARK_WARMUP_SECONDS,
+  BENCHMARK_GIVE_UP_SECONDS, BENCHMARK_MEASURE_SECONDS, BENCHMARK_WARMUP_SECONDS, DESKTOP_BENCHMARK, PHONE_BENCHMARK,
 } from './data/benchmark.ts';
 import { QUALITY, QUALITY_NAMES, type QualityName } from './data/quality.ts';
 import { createRenderer } from './render/createRenderer.ts';
@@ -10,9 +10,11 @@ import { StressScene } from './render/StressScene.ts';
 import { FixedLoop } from './sim/FixedLoop.ts';
 import { Simulation } from './sim/Simulation.ts';
 import type { Command } from './sim/types.ts';
+import { isTouchDevice } from './ui/device.ts';
 import { FrameStats } from './ui/FrameStats.ts';
 
 const CRATES = 64;
+const DEFAULT_QUALITY: QualityName = isTouchDevice ? 'mobile' : 'medium';
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const params = new URLSearchParams(location.search);
 
@@ -33,7 +35,7 @@ async function start(): Promise<void> {
   const commands: Command[] = [];
 
   // --- quality and size -----------------------------------------------------
-  let quality: QualityName = 'medium';
+  let quality: QualityName = DEFAULT_QUALITY;
   let fixedSize: { width: number; height: number } | null = null;
 
   const resize = () => {
@@ -63,21 +65,35 @@ async function start(): Promise<void> {
   };
 
   const requested = params.get('q') as QualityName | null;
-  setQuality(requested && requested in QUALITY ? requested : 'medium');
+  setQuality(requested && requested in QUALITY ? requested : DEFAULT_QUALITY);
   addEventListener('resize', resize);
 
   // --- input ----------------------------------------------------------------
   const statsPanel = byId('stats');
   statsPanel.hidden = !params.has('stats');
+  const toggleStats = () => { statsPanel.hidden = !statsPanel.hidden; };
+  const togglePanel = () => {
+    const panel = byId('panel');
+    panel.hidden = !panel.hidden;
+    byId('touch-menu').setAttribute('aria-expanded', String(!panel.hidden));
+  };
+  const throwCrates = () => commands.push({ type: 'blast', x: 0, z: 0, strength: 9 });
+
+  document.body.classList.toggle('touch', isTouchDevice);
+  if (isTouchDevice) togglePanel(); // start with a clear view on a small screen
+  byId('touch-menu').addEventListener('click', togglePanel);
+  byId('touch-stats').addEventListener('click', toggleStats);
+  byId('touch-throw').addEventListener('click', throwCrates);
+
   addEventListener('keydown', (event) => {
     if (event.repeat) return;
     if (event.code === 'F3') {
       event.preventDefault();
-      statsPanel.hidden = !statsPanel.hidden;
+      toggleStats();
     } else if (event.code === 'KeyH') {
-      byId('panel').hidden = !byId('panel').hidden;
+      togglePanel();
     } else if (event.code === 'Space' && !(event.target instanceof HTMLButtonElement)) {
-      commands.push({ type: 'blast', x: 0, z: 0, strength: 9 });
+      throwCrates();
     }
   });
 
@@ -154,11 +170,14 @@ async function start(): Promise<void> {
   const copy = byId<HTMLButtonElement>('results-copy');
   const runButton = byId<HTMLButtonElement>('benchmark');
 
+  const benchmark = isTouchDevice ? PHONE_BENCHMARK : DESKTOP_BENCHMARK;
+
   const runBenchmark = async () => {
     const previous = quality;
     runButton.disabled = true;
     byId('panel').hidden = true;
-    fixedSize = { width: 1920, height: 1080 };
+    document.body.classList.add('benchmarking');
+    fixedSize = { width: benchmark.width, height: benchmark.height };
     let hiddenDuringRun = document.hidden;
     const onVisibility = () => { hiddenDuringRun ||= document.hidden; };
     document.addEventListener('visibilitychange', onVisibility);
@@ -167,10 +186,9 @@ async function start(): Promise<void> {
     results.hidden = false;
     copy.hidden = true;
     byId('results-close').hidden = true;
-    results.style.top = '90px';
 
-    for (const [i, step] of BENCHMARK_STEPS.entries()) {
-      resultsTitle.textContent = `Benchmark ${i + 1} of ${BENCHMARK_STEPS.length}: ${step.name}`;
+    for (const [i, step] of benchmark.steps.entries()) {
+      resultsTitle.textContent = `Benchmark ${i + 1} of ${benchmark.steps.length}: ${step.name}`;
       resultsText.textContent = 'Keep this tab in front.';
       setQuality(step.quality);
       stress.setSeparateMeshes(step.separateMeshes);
@@ -200,7 +218,7 @@ async function start(): Promise<void> {
       .device?.adapterInfo;
     rows.push(
       '',
-      `Renderer: ${backend}${gpu ? ` (${gpu.vendor} ${gpu.architecture})` : ''}, 1920 x 1080 (Low renders fewer pixels)`,
+      `Renderer: ${backend}${gpu ? ` (${gpu.vendor} ${gpu.architecture})` : ''}, ${benchmark.width} x ${benchmark.height} (lighter presets render fewer pixels)`,
       `Window: ${innerWidth} x ${innerHeight} at ${devicePixelRatio}x`,
       `Browser: ${navigator.userAgent}`,
     );
@@ -211,7 +229,7 @@ async function start(): Promise<void> {
     setQuality(previous);
     resultsTitle.textContent = 'Benchmark results';
     resultsText.textContent = rows.join('\n');
-    results.style.top = '';
+    document.body.classList.remove('benchmarking');
     copy.hidden = false;
     byId('results-close').hidden = false;
     byId('panel').hidden = false;
