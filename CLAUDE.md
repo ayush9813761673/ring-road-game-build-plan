@@ -35,6 +35,9 @@ Stop after each milestone and wait for the owner's feedback.
 - **Resolution** is capped by megapixels per preset, so Retina screens don't render at 4K+.
 - **rapier3d-compat**: WASM inlined as base64. Slightly larger, but works unchanged in Vite and Node.
 
+- **Mobile**: desktop first. The owner will decide on a phone version after Milestone 1, so ask then. Until that point,
+  build no touch controls or mobile preset, but keep all player input going through `Command`s so they can be added.
+
 ## Deployment
 - Live: https://ring-road-830i.onrender.com (Render static site, Blueprint `ring-road`). Build and test before
   pushing to `main`.
