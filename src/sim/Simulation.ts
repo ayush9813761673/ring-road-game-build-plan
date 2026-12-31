@@ -1,7 +1,7 @@
 import RAPIER from '@dimforge/rapier3d-compat';
 import type { VehicleSpec } from '../data/vehicles.ts';
 import {
-  END_X, END_Z, KERB_HEIGHT, LAMP_HEIGHT, LOOSE_BODIES, ROAD_WIDTH, ROAD_X, ROAD_Z, WALL_HEIGHT, type BlockLayout,
+  END_X, END_Z, KERB_HEIGHT, LAMP_HEIGHT, LOOSE_BODIES, ROAD_X, ROAD_Z, WALL_HEIGHT, type BlockLayout,
 } from '../world/block.ts';
 import { clamp, dot, rotate, yawQuat } from './math.ts';
 import { TRANSFORM_STRIDE, type Command, type SimState } from './types.ts';
@@ -78,26 +78,28 @@ export class Simulation {
     const vehicle = this.vehicles[command.player];
     if (!vehicle) return;
     if (command.type === 'drive') vehicle.input = command.input;
-    else this.resetToRoad(vehicle);
+    else this.reset(vehicle, command.toStart ?? false);
   }
 
   /** Puts a car back on the nearest road, facing whichever way along it was closer. */
-  private resetToRoad(vehicle: Vehicle): void {
+  private reset(vehicle: Vehicle, toStart: boolean): void {
+    const { spawn } = this.layout;
     const p = vehicle.body.translation();
     const forward = rotate({ x: 0, y: 0, z: -1 }, vehicle.body.rotation());
     const sideX = p.x < 0 ? -1 : 1;
     const sideZ = p.z < 0 ? -1 : 1;
     const lane = 3.2;
-    if (Math.abs(Math.abs(p.x) - ROAD_X) < Math.abs(Math.abs(p.z) - ROAD_Z)) {
+    if (toStart) vehicle.place({ x: spawn.x, y: 0.05, z: spawn.z }, spawn.turn);
+    else if (Math.abs(Math.abs(p.x) - ROAD_X) < Math.abs(Math.abs(p.z) - ROAD_Z)) {
       const south = forward.z > 0;
       vehicle.place(
-        { x: sideX * ROAD_X + (south ? -lane : lane), y: 0.1, z: clamp(p.z, 20 - END_Z, END_Z - 20) },
+        { x: sideX * ROAD_X + (south ? lane : -lane), y: 0.1, z: clamp(p.z, 20 - END_Z, END_Z - 20) },
         south ? Math.PI : 0,
       );
     } else {
       const east = forward.x > 0;
       vehicle.place(
-        { x: clamp(p.x, 20 - END_X, END_X - 20), y: 0.1, z: sideZ * ROAD_Z + (east ? lane : -lane) },
+        { x: clamp(p.x, 20 - END_X, END_X - 20), y: 0.1, z: sideZ * ROAD_Z + (east ? -lane : lane) },
         east ? -Math.PI / 2 : Math.PI / 2,
       );
     }

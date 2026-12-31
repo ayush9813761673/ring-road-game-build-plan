@@ -9,19 +9,57 @@
     <link rel="stylesheet" href="/src/ui/style.css" />
   </head>
   <body>
+    <div id="hud" aria-hidden="true">
+      <div id="hud-line"><b id="hud-gear">1</b><span id="hud-speed">0</span><small>km/h</small></div>
+      <div id="hud-revs"><i></i></div>
+    </div>
+    <p id="hint" class="for-keys"><kbd>W</kbd> to drive, <kbd>Space</kbd> to slide, <kbd>Esc</kbd> for the menu</p>
     <pre id="stats" hidden></pre>
-    <section id="panel" aria-label="Test controls">
-      <h1>Ring Road <span>Milestone 0</span></h1>
+
+    <div id="touch" class="for-touch">
+      <div id="steer" aria-label="Steering"><div id="steer-track"><i id="steer-knob"></i></div></div>
+      <div id="pedals">
+        <button id="pedal-hand" class="pedal">Slide</button>
+        <button id="pedal-brake" class="pedal">Brake</button>
+        <button id="pedal-gas" class="pedal">Gas</button>
+      </div>
+      <nav id="touch-top" aria-label="Quick controls">
+        <button id="touch-horn">Horn</button>
+        <button id="touch-reset">Reset</button>
+        <button id="touch-menu">Menu</button>
+      </nav>
+    </div>
+
+    <section id="menu" hidden role="dialog" aria-modal="true" aria-labelledby="menu-title">
+      <h1 id="menu-title">Ring Road</h1>
+      <button id="menu-resume" class="main">Drive</button>
+      <h2>Quality</h2>
       <div class="row" id="quality" role="group" aria-label="Quality"></div>
-      <button id="benchmark">Run benchmark</button>
-      <p class="for-keys">Drag to look, Space to throw the crates, F3 for stats, H to hide this.</p>
-      <p class="for-touch">Drag to look around. <span class="portrait">Turn your phone sideways for the full view.</span></p>
+      <label class="volume"><span>Volume</span><input id="volume" type="range" min="0" max="1" step="0.05" /></label>
+      <div class="row">
+        <button id="menu-tuning">Tune the car</button>
+        <button id="menu-stats">Show stats</button>
+        <button id="benchmark">Benchmark</button>
+      </div>
+      <dl class="for-keys">
+        <div><dt>Drive</dt><dd>WASD or arrows</dd></div>
+        <div><dt>Handbrake</dt><dd>Space</dd></div>
+        <div><dt>Horn</dt><dd>H</dd></div>
+        <div><dt>Look</dt><dd>Drag, C looks back</dd></div>
+        <div><dt>Back on the road</dt><dd>R</dd></div>
+        <div><dt>Tune the car</dt><dd>T</dd></div>
+        <div><dt>Stats</dt><dd>F3</dd></div>
+        <div><dt>Gamepad</dt><dd>Triggers, A slides</dd></div>
+      </dl>
+      <p class="for-touch portrait">Turn your phone sideways for the full view.</p>
     </section>
-    <nav id="touch-top" class="for-touch" aria-label="Menu">
-      <button id="touch-stats">Stats</button>
-      <button id="touch-menu" aria-expanded="true" aria-controls="panel">Menu</button>
-    </nav>
-    <button id="touch-throw" class="for-touch">Throw crates</button>
+
+    <section id="tuning" hidden aria-label="Car tuning">
+      <header><h2>Tune the car</h2><button id="tuning-close">Close</button></header>
+      <div id="tuning-list"></div>
+      <div class="row"><button id="tuning-copy">Copy tuning</button><button id="tuning-reset">Undo all</button></div>
+    </section>
+
     <section id="results" hidden aria-label="Benchmark">
       <h2 id="results-title">Benchmark</h2>
       <pre id="results-text"></pre>

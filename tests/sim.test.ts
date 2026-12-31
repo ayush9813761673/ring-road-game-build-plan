@@ -79,11 +79,12 @@ test('the ramp throws the car and it lands upright', async () => {
   const { sim, car, drive, height } = await start({ ...block, loose: [], spawn: { x: block.ramp.x, z: 46, turn: 0 } });
   let highest = 0;
   let air = 0;
-  drive(6, { throttle: 1 }, () => {
+  const watch = () => {
     highest = Math.max(highest, height());
     if (car.wheels.every((w) => !w.grounded)) air++;
-  });
-  drive(1.5, { brake: 0.4 });
+  };
+  drive(5.6, { throttle: 1 }, watch);
+  drive(1.8, { brake: 0.4 }, watch);
   const t = sim.state.current;
   const upright = 1 - 2 * (t[3]! ** 2 + t[5]! ** 2);
   assert.ok(highest > 0.9 && highest < 4, `height ${highest.toFixed(2)}`);

@@ -3,12 +3,12 @@ import { clamp, rotate } from './math.ts';
 import { TRANSFORM_STRIDE, type DriveInput, type SimState } from './types.ts';
 
 const LANE = 3;
-/** Anticlockwise laps of the block in the outside lane, cutting the corners slightly. */
+/** Clockwise laps of the block in the left-hand (outside) lane, cutting the corners slightly. */
 const ROUTE: [number, number][] = [
-  [ROAD_X + LANE, -ROAD_Z + 14], [ROAD_X - 12, -ROAD_Z - LANE],
-  [-ROAD_X + 14, -ROAD_Z - LANE], [-ROAD_X - LANE, -ROAD_Z + 12],
-  [-ROAD_X - LANE, ROAD_Z - 14], [-ROAD_X + 12, ROAD_Z + LANE],
-  [ROAD_X - 14, ROAD_Z + LANE], [ROAD_X + LANE, ROAD_Z - 12],
+  [-ROAD_X - LANE, -ROAD_Z + 14], [-ROAD_X + 12, -ROAD_Z - LANE],
+  [ROAD_X - 14, -ROAD_Z - LANE], [ROAD_X + LANE, -ROAD_Z + 12],
+  [ROAD_X + LANE, ROAD_Z - 14], [ROAD_X - 12, ROAD_Z + LANE],
+  [-ROAD_X + 14, ROAD_Z + LANE], [-ROAD_X - LANE, ROAD_Z - 12],
 ];
 
 /** Drives steady laps. The benchmark and the physics tests use it. */

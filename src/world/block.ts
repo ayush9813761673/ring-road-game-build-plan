@@ -21,6 +21,8 @@ export const YARD = { minX: 4, maxX: 62, minZ: -40, maxZ: 40 };
 export interface Rect { minX: number; maxX: number; minZ: number; maxZ: number }
 export interface Building {
   x: number; z: number; width: number; depth: number; height: number;
+  /** Direction the shop front faces, as a rotation around y. */
+  front: number;
   /** 0 plaster, 1 brick, 2 concrete. */
   style: number;
   seed: number;
@@ -77,9 +79,9 @@ export function createBlock(seed: number): BlockLayout {
   const addLot = (x: number, z: number, width: number, depth: number, nx: number, nz: number) => {
     const floors = 3 + Math.floor(random() * 5) + (random() < 0.15 ? 3 : 0);
     const height = floors * FLOOR_HEIGHT + 0.9;
-    buildings.push({ x, z, width, depth, height, style: Math.floor(random() * 3), seed: random() });
-
     const turn = Math.atan2(nx, nz);
+    buildings.push({ x, z, width, depth, height, front: turn, style: Math.floor(random() * 3), seed: random() });
+
     const along = nx !== 0 ? depth : width;
     const front = nx !== 0 ? width / 2 : depth / 2;
     const at = (offset: number, out: number) => ({
@@ -158,7 +160,12 @@ export function createBlock(seed: number): BlockLayout {
       lamps.push({ x: s * (ROAD_X + kerb), z, turn: s > 0 ? -Math.PI / 2 : Math.PI / 2 });
     }
   }
-  lamps.push({ x: YARD.minX + 0.9, z: -22, turn: Math.PI / 2 }, { x: YARD.minX + 0.9, z: 22, turn: Math.PI / 2 });
+  // Lamps around the edge of the yard.
+  lamps.push(
+    { x: YARD.minX + 0.9, z: -22, turn: Math.PI / 2 }, { x: YARD.minX + 0.9, z: 22, turn: Math.PI / 2 },
+    { x: 46, z: YARD.minZ + 0.9, turn: 0 }, { x: 46, z: YARD.maxZ - 0.9, turn: Math.PI },
+    { x: 16, z: YARD.minZ + 0.9, turn: 0 }, { x: 16, z: YARD.maxZ - 0.9, turn: Math.PI },
+  );
 
   // The yard is walled, with wide gaps onto three streets.
   const wall = 0.15;
@@ -210,7 +217,8 @@ export function createBlock(seed: number): BlockLayout {
 
   return {
     pavements, buildings, signs, lamps, parkedCars, barriers, utilityBoxes, walls, loose,
-    ramp: { x: 29, z: -10, width: 5, length: 8, height: 1.15 },
-    spawn: { x: ROAD_X + 3.2, z: 34, turn: 0 },
+    ramp: { x: 29, z: -10, width: 5, length: 8.5, height: 1.45 },
+    // Traffic keeps left, as it would in the Himalaya.
+    spawn: { x: -ROAD_X - 3.2, z: 34, turn: 0 },
   };
 }

@@ -17,7 +17,8 @@ export const NO_INPUT: Readonly<DriveInput> = { throttle: 0, brake: 0, steer: 0,
 /** Something a player asked the simulation to do. Drive input holds until it is replaced. */
 export type Command =
   | { type: 'drive'; player: PlayerId; input: DriveInput }
-  | { type: 'reset'; player: PlayerId };
+  /** Puts the car back on the nearest road, or where it started. */
+  | { type: 'reset'; player: PlayerId; toStart?: boolean };
 
 /** Things that happened during a tick, for sound and effects. */
 export type SimEvent = { type: 'impact'; strength: number; x: number; y: number; z: number };
