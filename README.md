@@ -23,13 +23,11 @@ Open the address it prints. `npm test` runs the simulation tests and `npm run bu
 
 Address options: `?q=low`, `?q=medium` or `?q=high` sets the preset, `?webgl` forces the WebGL2 fallback, `?stats` opens the F3 panel.
 
-## Deploy to Render
+## Live site
 
-`render.yaml` holds all the settings.
+https://ring-road-830i.onrender.com
 
-1. Go to https://dashboard.render.com and click **New**, then **Blueprint**.
-2. Pick the `ring-road-game-build-plan` repository. If it isn't listed, follow the GitHub link on that page to give Render access to it.
-3. Leave the branch as `main`, enter any Blueprint name, and click **Deploy Blueprint**.
-4. When the `ring-road` static site shows **Live**, open its `onrender.com` address.
+Every push to `main` redeploys it. All settings are in `render.yaml`, managed by the `ring-road` Blueprint in the
+[Render dashboard](https://dashboard.render.com).
 
-After that, every push to `main` redeploys by itself.
+To set up another copy: click **New**, then **Blueprint**, pick this repository, and deploy it.

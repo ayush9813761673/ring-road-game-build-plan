@@ -35,6 +35,10 @@ Stop after each milestone and wait for the owner's feedback.
 - **Resolution** is capped by megapixels per preset, so Retina screens don't render at 4K+.
 - **rapier3d-compat**: WASM inlined as base64. Slightly larger, but works unchanged in Vite and Node.
 
+## Deployment
+- Live: https://ring-road-830i.onrender.com (Render static site, Blueprint `ring-road`). Pushing to `main` deploys,
+  so build and test first.
+
 ## Testing in the cloud container
 - There is no GPU. WebGL2 works through SwiftShader (`?webgl`), at about 1 fps.
 - Presenting a WebGPU canvas crashes Chromium's GPU process here, even for a plain clear. To test WebGPU, stub
